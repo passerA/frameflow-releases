@@ -2,11 +2,9 @@
 
 FrameFlow 的通用安装包支持 Windows x64 和 ARM64，内置桌面运行时、FFmpeg 和 FFprobe。导演助手使用当前 Windows 用户的 Codex CLI 和登录会话。全新安装需要另外准备的组件是原生 Windows Codex CLI。[FrameFlow Releases](https://github.com/passerA/frameflow-releases/releases/latest)
 
-## 让 Codex 代办
+## 交给 Codex 安装
 
-在要安装 FrameFlow 的那台 Windows 电脑上打开 Codex，把这段话发给它。
-
-> 请在我当前的 Windows 用户下，按 https://github.com/passerA/frameflow-releases/blob/main/INSTALL.md 安装并启动 FrameFlow 桌面版。已有能运行的原生 `codex.exe` 就复用，否则安装官方 Windows Codex CLI。检查 CLI 版本和登录，登录由我在本机完成。然后在 FrameFlow 的「设置与模型连接 → 智能体」确认 Codex 已连接并读取到模型列表，用演示项目或临时测试项目发送一条纯文字测试。请执行能代办的步骤并报告 FrameFlow 版本、CLI 版本、登录状态、模型列表和测试回复。
+在目标 Windows 电脑上，请 Codex 打开 FrameFlow 下载仓库首页并安装。首页提供可直接执行的下载、安装、启动和验收步骤。本文用于手动安装和排查连接问题。[FrameFlow 下载仓库首页](https://github.com/passerA/frameflow-releases)
 
 ## 1. 准备 Codex CLI
 
