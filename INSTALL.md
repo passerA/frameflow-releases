@@ -1,6 +1,8 @@
 # Windows 安装与首次运行
 
-FrameFlow 的通用安装包支持 Windows x64 和 ARM64，内置桌面运行时、FFmpeg 和 FFprobe。导演助手使用当前 Windows 用户的 Codex CLI 和登录会话。全新安装需要另外准备的组件是原生 Windows Codex CLI。[FrameFlow Releases](https://github.com/passerA/frameflow-releases/releases/latest)
+Mac 用户请查看 [macOS 测试版安装说明](README.md#macos-测试版)。
+
+FrameFlow 的 Windows 安装包适用于 x64 系统，内置桌面运行时、FFmpeg 和 FFprobe。导演助手使用当前 Windows 用户的 Codex CLI 和登录会话。全新安装需要另外准备的组件是原生 Windows Codex CLI。[FrameFlow Releases](https://github.com/passerA/frameflow-releases/releases)
 
 ## 交给 Codex 安装
 
@@ -46,15 +48,19 @@ if ($LASTEXITCODE -ne 0) { throw 'codex.exe 无法运行' }
 
 ## 2. 安装并打开 FrameFlow
 
-从最新正式版下载 `FrameFlow-<版本>-win.exe`，运行安装向导，再从开始菜单打开「FrameFlow」。发行包未做 Windows 代码签名，系统可能显示 SmartScreen 提示。遇到提示时核对下载来源、文件名与版本，由当前用户在本机处理。[通用安装包下载页](https://github.com/passerA/frameflow-releases/releases/latest)
+从最新正式版下载 `FrameFlow-<版本>-win-x64.exe`，运行安装向导，再从开始菜单打开「FrameFlow」。发行包未做 Windows 代码签名，系统可能显示 SmartScreen 提示。遇到提示时核对下载来源、文件名与版本，由当前用户在本机处理。[Windows x64 安装包下载页](https://github.com/passerA/frameflow-releases/releases)
 
-也可由 Codex 在 PowerShell 下载通用安装包，核验 GitHub 提供的 SHA-256 并打开可见的安装向导。
+也可由 Codex 在 PowerShell 下载Windows x64 安装包，核验 GitHub 提供的 SHA-256 并打开可见的安装向导。
 
 ```powershell
-$release = Invoke-RestMethod -Uri 'https://api.github.com/repos/passerA/frameflow-releases/releases/latest' -ErrorAction Stop
+$releases = Invoke-RestMethod -Uri 'https://api.github.com/repos/passerA/frameflow-releases/releases?per_page=100' -ErrorAction Stop
+$release = $releases | Where-Object {
+    -not $_.draft -and -not $_.prerelease -and $_.tag_name -match '^v[0-9]+\.[0-9]+\.[0-9]+$' -and
+    $_.assets.name -contains ("FrameFlow-" + $_.tag_name.Substring(1) + "-win-x64.exe")
+} | Sort-Object { [version]$_.tag_name.Substring(1) } -Descending | Select-Object -First 1
 $version = $release.tag_name -replace '^v', ''
-$asset = $release.assets | Where-Object { $_.name -eq "FrameFlow-${version}-win.exe" } | Select-Object -First 1
-if (-not $asset) { throw '最新发行版没有找到通用 Windows 安装包' }
+$asset = $release.assets | Where-Object { $_.name -eq "FrameFlow-${version}-win-x64.exe" } | Select-Object -First 1
+if (-not $asset) { throw '最新发行版没有找到Windows x64 安装包' }
 $frameFlowSetup = Join-Path $env:TEMP $asset.name
 Invoke-WebRequest -UseBasicParsing -Uri $asset.browser_download_url -OutFile $frameFlowSetup -ErrorAction Stop
 if ($asset.digest) {
