@@ -2,7 +2,7 @@
 
 Mac 用户请查看 [macOS 测试版安装说明](README.md#macos-测试版)。
 
-FrameFlow 的 Windows 安装包适用于 x64 系统，内置桌面运行时、FFmpeg 和 FFprobe。导演助手使用当前 Windows 用户的 Codex CLI 和登录会话。全新安装需要另外准备的组件是原生 Windows Codex CLI。[FrameFlow Releases](https://github.com/passerA/frameflow-releases/releases)
+FrameFlow 的 Windows 安装包适用于 x64 系统，内置桌面运行时。启动时自动检查 FFmpeg 和 FFprobe，缺少时联网下载、校验并安装。自 v0.1.15 起，工作台会自动查找 ChatGPT 或 Codex 客户端内置的 Codex CLI。下文介绍独立 CLI 的安装方法，已有可用 CLI 的用户可以直接安装 FrameFlow。[FrameFlow Releases](https://github.com/passerA/frameflow-releases/releases)
 
 ## 交给 Codex 安装
 

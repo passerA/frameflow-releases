@@ -1,14 +1,16 @@
 # 帧序 FrameFlow 桌面版下载
 
-Windows x64 和 macOS 分别提供安装包。桌面版内置运行时、FFmpeg 和 FFprobe。导演助手使用本机的 Codex CLI。[下载最新版本](https://github.com/passerA/frameflow-releases/releases)
+[下载最新版本](https://github.com/passerA/frameflow-releases/releases/latest) · macOS Apple 芯片、macOS Intel、Windows x64。桌面版内置运行时，自 v0.1.14 起会在首次启动时检查 FFmpeg 和 FFprobe。缺少时需要联网安装，升级后可复用。
 
 ## macOS 测试版
 
-1. 在[版本列表](https://github.com/passerA/frameflow-releases/releases)下载 `FrameFlow-<版本>-mac-universal.dmg`。Apple 芯片与 Intel Mac 共用同一安装包。
+1. 打开苹果菜单 →「关于本机」。从 v0.1.15 起，在[版本列表](https://github.com/passerA/frameflow-releases/releases)按芯片下载。显示 Apple M 系列时选择 `FrameFlow-<版本>-mac-arm64.dmg`，显示 Intel 处理器时选择 `FrameFlow-<版本>-mac-x64.dmg`。
 2. 退出旧版，打开 DMG，把 FrameFlow 拖到「应用程序」。推出磁盘映像，从安装位置打开 FrameFlow。
 3. 测试版采用固定自签名，尚未经过 Apple 公证。首次打开可能提示无法验证开发者。确认来源并核对 GitHub 标注的 SHA-256 后，按 [Apple 的安全打开说明](https://support.apple.com/zh-cn/102445)处理。校验不一致时请勿运行。
 
-首次安装或从 0.1.11 及更早版本升级需要手动安装一次。从 0.1.12 开始，安装位置可写的测试版会在后台下载并校验新版本。正常退出应用时自动安装，下次启动使用新版。也可以选择「重启以更新」。如有制作任务正在进行，请等任务完成再重启。
+已安装 [v0.1.14 通用版](https://github.com/passerA/frameflow-releases/releases/tag/v0.1.14) 的用户可以直接在应用内检查更新，工作台会自动选择适合这台 Mac 的架构。v0.1.12 和 v0.1.13 会先升级到通用版，再升级到分架构版本。首次安装或从 v0.1.11 及更早版本升级需要手动安装一次。安装位置可写时，应用会在后台下载并校验更新，在正常退出时安装。也可以在制作任务完成后点击「重启以更新」。
+
+从 v0.1.15 起，工作台自动查找 ChatGPT 或 Codex 客户端内置的 Codex CLI。可在「工作台设置 → 智能体」核对登录情况并重新检查。已登录时，Codex 可调用专用工具安装 FFmpeg 和 FFprobe，失败时尝试切换网络通道，可能消耗模型额度。CLI 不可用时工作台自行安装。下载文件会校验 SHA-256，可在「工作台设置 → 本地与存储」重试。
 
 ## Windows x64 安装入口
 
